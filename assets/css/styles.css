@@ -145,13 +145,15 @@ em { font-style: normal; }
 .shelf__foot { display: flex; justify-content: center; align-items: center; gap: clamp(24px, 4vw, 64px); flex-wrap: wrap; text-align: left; }
 
 /* ---------- about teaser ---------- */
-.h-about { overflow-x: clip; position: relative; padding: var(--sec) 0; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; max-width: 1760px; margin-inline: auto; }
-.h-about__t { font-weight: 620; font-size: clamp(2.6rem, 5.6vw, 5.8rem); line-height: .96; letter-spacing: -.045em; margin-bottom: .55em; }
+/* text lines up with the page column; the packs run on to the right-hand gutter, so they grow with the screen */
+.h-about { overflow-x: clip; position: relative; padding: clamp(64px, 7vw, 120px) var(--gut) clamp(64px, 7vw, 120px) calc(max(0px, (100% - var(--wrap)) / 2) + var(--gut)); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 2.4vw, 48px); align-items: center; }
+.h-about__inner { padding: 0; max-width: none; }
+.h-about__t { font-weight: 620; font-size: clamp(2.6rem, 5.1vw, 5.4rem); line-height: .96; letter-spacing: -.045em; margin-bottom: .5em; }
 .h-about__t em { color: var(--orange-ink); }
 .h-about__p { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.42; max-width: 30em; }
 .h-about__pills, .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.6em 0 2em; }
 .h-about__pills span, .pills span { background: var(--mist); color: var(--ink); font-weight: 560; padding: 9px 18px; border-radius: 99px; }
-.h-about__img { padding-right: var(--gut); }
+.h-about__img img { width: 100%; }
 
 /* ---------- flat lay statement ---------- */
 .flat { position: relative; overflow: hidden; margin: 0 var(--edge); border-radius: var(--r-lg); background: #ececee; aspect-ratio: 1672 / 941; display: grid; place-items: center; padding: 60px var(--gut); }
@@ -510,7 +512,7 @@ em { font-style: normal; }
   .nav__sub, .nav__item:hover .nav__sub { transform: none; min-width: 0; background: none; color: var(--text); padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .nav__sub a { background: var(--mist); border-radius: 99px; padding: 11px 18px; color: var(--ink); } .nav__sub a::after { display: none; }
   .film__in { grid-template-columns: minmax(0, 1fr); }
-  .h-about { grid-template-columns: 1fr; gap: 36px; } .h-about__img { padding-left: var(--gut); }
+  .h-about { grid-template-columns: minmax(0, 1fr); gap: 32px; } .h-about__img { width: 100%; max-width: 760px; justify-self: center; }
   .attn { grid-template-columns: 1fr 1fr; } .attn__pouch { grid-column: 1 / -1; grid-row: 3; width: min(100%, 560px); justify-self: center; margin-top: 0; } .attn__l { grid-column: 1; } .attn__r { grid-column: 2; justify-content: flex-start; } .attn__l, .attn__r { padding-bottom: 20px; }
   .cg.is-live .cg__track { --w: 74vw; }
   .work2 { flex-direction: column; } .work2__card { flex: none; } .attn__pouch img { width: 100%; }
