@@ -179,9 +179,7 @@
 
   // Imagery drifts with the scroll
   var drift = function (sel, from, to, trig) { $$(sel).forEach(function (el) { gsap.fromTo(el, from, Object.assign({ ease: 'none', scrollTrigger: { trigger: trig ? el.closest(trig) : el.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }, to)); }); };
-  drift('.hero--service .hero__media img', { yPercent: 0 }, { yPercent: -10 });
-  drift('.ourwork__bg img', { scale: 1.25 }, { scale: 1 });
-  drift('.h-about__img img', { y: 70, rotate: 5 }, { y: -50, rotate: -3 }, '.h-about');
+  drift('.h-about__img img', { y: 40 }, { y: -40 }, '.h-about');
 
   if ($('.film__stage')) gsap.to('.film__stage', { scale: .93, ease: 'none', scrollTrigger: { trigger: '.film', start: 'bottom 85%', end: 'bottom top', scrub: true } });
   if ($('.ourwork')) gsap.from('.ourwork__t', { yPercent: 60, scale: .8, ease: 'none', scrollTrigger: { trigger: '.ourwork', start: 'top 80%', end: 'center center', scrub: true } });
@@ -196,7 +194,6 @@
         .from('.shelf__foot', { y: 60, opacity: 0, duration: .25, ease: 'power2.out' }, .6);
       gsap.set('.shelf__bg img', { scale: 1.35 });
     }
-    if ($('.flat')) gsap.fromTo('.flat__bg img', { scale: 1.32 }, { scale: 1.02, ease: 'none', scrollTrigger: { trigger: '.flat', start: 'top bottom', end: 'center center', scrub: true } });
     if ($('.attn')) gsap.from('.attn__pouch', { yPercent: 46, rotate: 7, transformOrigin: '80% 100%', ease: 'none', scrollTrigger: { trigger: '.attn', start: 'top 70%', end: 'bottom bottom', scrub: .5 } });
   });
   mm.add('(max-width: 760px)', function () {
