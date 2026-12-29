@@ -181,7 +181,6 @@
   var drift = function (sel, from, to, trig) { $$(sel).forEach(function (el) { gsap.fromTo(el, from, Object.assign({ ease: 'none', scrollTrigger: { trigger: trig ? el.closest(trig) : el.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }, to)); }); };
   drift('.h-about__img img', { y: 40 }, { y: -40 }, '.h-about');
 
-  if ($('.film__stage')) gsap.to('.film__stage', { scale: .93, ease: 'none', scrollTrigger: { trigger: '.film', start: 'bottom 85%', end: 'bottom top', scrub: true } });
   if ($('.ourwork')) gsap.from('.ourwork__t', { yPercent: 60, scale: .8, ease: 'none', scrollTrigger: { trigger: '.ourwork', start: 'top 80%', end: 'center center', scrub: true } });
 
   mm.add('(min-width: 761px)', function () {
